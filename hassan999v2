@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="مخبزي"/>
+<title>مخبزي 🍞</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#FFF8F0;color:#2C1810;min-height:100vh;}
+input,select,button{font-family:inherit;font-size:14px;}
+button{cursor:pointer;}
+/* LOGIN */
+#login-screen{display:flex;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(160deg,#4A2500,#7B3F00);padding:20px;}
+#login-box{background:#fff;border-radius:24px;padding:32px 24px;max-width:360px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center;}
+#login-box .emoji{font-size:60px;margin-bottom:8px;}
+#login-box h1{color:#7B3F00;font-size:22px;font-weight:800;margin:0 0 4px;}
+#login-box p{color:#9B7260;font-size:13px;margin:0 0 24px;}
+.role-btn{width:100%;padding:15px;font-size:16px;font-weight:700;border:none;border-radius:14px;cursor:pointer;margin-bottom:12px;font-family:inherit;}
+.role-btn.manager{background:#7B3F00;color:#fff;}
+.role-btn.chef{background:#C9A84C;color:#fff;}
+.pin-dots{display:flex;justify-content:center;gap:12px;margin:12px 0 16px;}
+.pin-dot{width:16px;height:16px;border-radius:50%;background:#F2E8DC;border:2px solid #E8D5C4;transition:all .2s;}
+.pin-dot.filled{background:#7B3F00;border-color:#7B3F00;}
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
+.pin-key{padding:14px 0;font-size:20px;font-weight:700;background:#FEF9EE;color:#7B3F00;border:1.5px solid #E8D5C4;border-radius:12px;cursor:pointer;font-family:inherit;}
+.pin-key.empty{background:transparent;border:none;cursor:default;}
+.pin-key.del{font-size:18px;}
+.pin-err{color:#C0392B;font-size:13px;font-weight:600;margin:0 0 10px;}
+.back-btn{width:100%;padding:10px;background:#EFE8DF;color:#2C1810;border:none;border-radius:11px;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit;}
+/* HEADER */
+#app-screen{display:none;flex-direction:column;min-height:100vh;}
+#app-screen.show{display:flex;}
+#header{background:linear-gradient(135deg,#7B3F00,#4A2500);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 20px rgba(0,0,0,.2);}
+#header h1{margin:0;font-size:19px;font-weight:800;}
+#header-sub{display:flex;align-items:center;gap:8px;margin-top:2px;}
+#header-sub span:first-child{font-size:11px;opacity:.75;}
+.role-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;color:#fff;}
+.role-badge.manager{background:#C9A84C;}
+.role-badge.chef{background:#3A7D44;}
+#header-btns{display:flex;gap:8px;align-items:center;}
+.hdr-btn{border:none;border-radius:20px;padding:6px 13px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;}
+.hdr-btn.lang{background:#C9A84C;color:#fff;}
+.hdr-btn.logout{background:rgba(255,255,255,.15);color:#fff;}
+/* TABS */
+#tabs{display:flex;background:#fff;border-bottom:2px solid #F2E8DC;position:sticky;top:0;z-index:100;overflow-x:auto;}
+.tab-btn{flex:1;min-width:60px;padding:12px 2px;border:none;border-bottom:3px solid transparent;background:none;color:#9B7260;font-weight:400;font-size:11px;white-space:nowrap;cursor:pointer;font-family:inherit;transition:all .15s;}
+.tab-btn.active{border-bottom:3px solid #7B3F00;background:#FFFAF4;color:#7B3F00;font-weight:700;}
+/* MAIN */
+#main{padding:14px;max-width:720px;margin:0 auto;flex:1;}
+.page{display:none;}
+.page.show{display:block;}
+/* CARD */
+.card{background:#fff;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 2px 12px rgba(123,63,0,.08);border:1px solid #F2E8DC;}
+.card h3{color:#7B3F00;font-size:15px;margin-bottom:12px;}
+/* FORM */
+.lbl{display:block;font-size:11px;font-weight:700;color:#9B7260;margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px;}
+input[type=text],input[type=number],input[type=email],input[type=password],select{background:#FFFCF9;border:1.5px solid #E8D5C4;border-radius:10px;padding:10px 13px;width:100%;color:#2C1810;outline:none;font-family:inherit;font-size:14px;}
+input:focus,select:focus{border-color:#C9A84C;}
+.row{display:flex;gap:10px;align-items:flex-end;}
+.row>*{flex:1;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.form-row{margin-bottom:10px;}
+/* BUTTONS */
+.btn{border:none;border-radius:11px;padding:11px 18px;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit;white-space:nowrap;}
+.btn-primary{background:#7B3F00;color:#fff;}
+.btn-accent{background:#C9A84C;color:#fff;}
+.btn-success{background:#3A7D44;color:#fff;}
+.btn-danger{background:#C0392B;color:#fff;}
+.btn-ghost{background:#EFE8DF;color:#2C1810;}
+.btn-sm{padding:6px 11px;font-size:12px;border-radius:8px;}
+.btn-round{border-radius:50%;width:30px;height:30px;padding:0;font-size:14px;}
+.btn:disabled{opacity:.4;cursor:not-allowed;}
+/* PREVIEW */
+.preview-box{background:#FEF9EE;border:1px solid #E8D5C4;border-radius:10px;padding:9px 13px;font-size:13px;color:#7B3F00;font-weight:600;margin-top:10px;}
+/* ORDER */
+.order-row{display:flex;align-items:center;padding:10px 0;border-bottom:1px solid #F2E8DC;}
+.order-row:last-child{border-bottom:none;}
+.order-info{flex:1;}
+.order-name{font-weight:700;font-size:15px;}
+.order-sub{font-size:12px;color:#9B7260;margin-top:2px;}
+.order-cost{font-weight:800;color:#7B3F00;font-size:16px;margin:0 12px;}
+/* ING ROW */
+.ing-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #F2E8DC;font-size:14px;}
+.ing-row:last-child{border-bottom:none;}
+.ing-name{font-weight:600;}
+.ing-right{display:flex;gap:12px;align-items:center;}
+.ing-unit{color:#9B7260;font-size:13px;}
+.ing-cost{font-weight:700;color:#7B3F00;min-width:80px;text-align:end;}
+/* CONFIRM */
+.confirm-box{background:linear-gradient(135deg,#7B3F00,#4A2500);border-radius:16px;padding:20px;color:#fff;}
+.confirm-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.confirm-total span:first-child{font-size:15px;font-weight:600;}
+.confirm-total-val{font-size:26px;font-weight:800;}
+.confirm-btn{width:100%;padding:14px;background:#C9A84C;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;}
+.no-email-warn{font-size:12px;opacity:.7;margin-top:8px;text-align:center;}
+/* EMPTY */
+.empty{text-align:center;padding:50px 20px;color:#9B7260;}
+.empty .emoji{font-size:64px;margin-bottom:12px;}
+.empty p{font-size:15px;}
+/* REC/ING LIST */
+.rec-card{border-radius:14px;padding:14px;margin-bottom:10px;background:#fff;box-shadow:0 1px 8px rgba(123,63,0,.07);border:1px solid #F2E8DC;}
+.rec-name{font-weight:700;font-size:16px;color:#7B3F00;}
+.rec-sub{font-size:12px;color:#9B7260;margin-top:3px;}
+.rec-cost{font-size:13px;color:#7B3F00;font-weight:700;margin-top:5px;}
+.rec-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;}
+.tag{background:#FEF9EE;color:#9B7260;font-size:11px;padding:3px 9px;border-radius:20px;border:1px solid #E8D5C4;}
+.ing-list-row{display:flex;align-items:center;padding:13px 16px;border-bottom:1px solid #F2E8DC;}
+.ing-list-row:last-child{border-bottom:none;}
+.ing-list-info{flex:1;}
+.ing-list-name{font-weight:700;font-size:15px;}
+.ing-list-sub{font-size:11px;color:#9B7260;margin-top:1px;}
+.ing-list-price{font-weight:800;color:#7B3F00;font-size:15px;margin:0 12px;}
+/* FORM CARD */
+.form-card{background:#FFFCF9;border-radius:16px;padding:18px;margin-bottom:14px;border:2px solid #C9A84C;}
+.form-actions{display:flex;gap:10px;margin-top:14px;}
+.form-actions button{flex:1;}
+.rec-ing-item{display:flex;align-items:center;gap:8px;margin-bottom:6px;background:#FEF9EE;padding:8px 12px;border-radius:10px;}
+.rec-ing-item span{flex:1;font-size:13px;font-weight:600;}
+.rec-ing-item small{font-size:12px;color:#9B7260;}
+.add-ing-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:8px;}
+.cost-small{background:#FEF9EE;border:1px solid #E8D5C4;border-radius:10px;padding:9px 13px;font-size:13px;margin-top:10px;}
+/* HISTORY */
+.hist-card{border-radius:14px;padding:14px;margin-bottom:10px;background:#fff;box-shadow:0 1px 8px rgba(123,63,0,.07);border:1px solid #F2E8DC;border-inline-start:4px solid #C9A84C;}
+.hist-card.done{border-inline-start-color:#3A7D44;}
+.hist-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+.hist-info{flex:1;}
+.hist-meta{display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;}
+.hist-status{font-size:13px;font-weight:800;}
+.hist-date{font-size:12px;color:#9B7260;}
+.hist-items-row{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px;}
+.hist-total{font-size:15px;font-weight:800;color:#7B3F00;}
+.hist-actions{display:flex;flex-direction:column;gap:5px;align-items:flex-end;}
+.hist-detail{margin-top:12px;padding-top:12px;border-top:1px solid #F2E8DC;display:none;}
+.hist-detail.show{display:block;}
+.hist-sec-title{font-size:11px;font-weight:700;color:#9B7260;text-transform:uppercase;margin-bottom:8px;}
+.hist-detail-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #F2E8DC;font-size:13px;}
+.hist-detail-row:last-child{border-bottom:none;}
+/* MODAL */
+#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;align-items:center;justify-content:center;}
+#modal.show{display:flex;}
+#modal-box{background:#fff;border-radius:24px;padding:32px 24px;max-width:360px;width:calc(100% - 32px);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);}
+/* EMAIL */
+.email-chip{display:flex;align-items:center;justify-content:space-between;padding:10px 13px;background:#FEF9EE;border-radius:10px;margin-bottom:7px;border:1px solid #E8D5C4;}
+/* CHEF NOTE */
+.chef-note{padding:10px 14px;background:#FEF9EE;border-radius:10px;border:1px solid #E8D5C4;font-size:13px;color:#9B7260;margin-bottom:14px;}
+/* LANG BTN */
+#lang-toggle-login{background:#C9A84C;color:#fff;border:none;border-radius:20px;padding:7px 16px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;margin-bottom:20px;}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+
+<div id="login-screen">
+  <div id="login-box">
+    <div class="emoji">🍞</div>
+    <h1 id="login-bakery-name">مخبزي</h1>
+    <p id="login-app-sub">نظام إدارة المخبز والباتيسري</p>
+    <button id="lang-toggle-login">EN</button>
+    <div id="role-select">
+      <button class="role-btn manager" id="btn-manager-login">🧑‍💼 دخول المدير</button>
+      <button class="role-btn chef" id="btn-chef-login">👨‍🍳 دخول الشيف</button>
+    </div>
+    <div id="pin-section" style="display:none">
+      <p id="pin-role-label" style="color:#9B7260;font-size:13px;margin-bottom:14px;"></p>
+      <label class="lbl" id="pin-enter-label" style="margin-bottom:10px;text-align:center;">أدخل رمز PIN</label>
+      <div class="pin-dots">
+        <div class="pin-dot" id="d0"></div>
+        <div class="pin-dot" id="d1"></div>
+        <div class="pin-dot" id="d2"></div>
+        <div class="pin-dot" id="d3"></div>
+      </div>
+      <div class="pin-pad" id="pin-pad"></div>
+      <p class="pin-err" id="pin-err" style="display:none"></p>
+      <button class="back-btn" id="pin-back-btn">← إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+
+<div id="app-screen">
+  <div id="header">
+    <div>
+      <h1 id="hdr-name">مخبزي 🍞</h1>
+      <div id="header-sub">
+        <span id="hdr-sub-text">نظام إدارة المخبز والباتيسري</span>
+        <span class="role-badge manager" id="role-badge">🧑‍💼 المدير</span>
+      </div>
+    </div>
+    <div id="header-btns">
+      <button class="hdr-btn lang" id="lang-toggle-app">EN</button>
+      <button class="hdr-btn logout" id="logout-btn">خروج 🚪</button>
+    </div>
+  </div>
+
+  <div id="tabs"></div>
+
+  <div id="main">
+    <!-- PAGE 0: PRODUCTION -->
+    <div class="page show" id="page-0">
+      <div class="card">
+        <h3 id="t-add-title">إضافة صنف للإنتاج</h3>
+        <div class="form-row">
+          <label class="lbl" id="t-sel-lbl">اختر الصنف</label>
+          <select id="prod-sel"></select>
+        </div>
+        <div class="row">
+          <div>
+            <label class="lbl" id="t-qty-lbl">الكمية (قطعة)</label>
+            <input type="number" id="prod-qty" min="1" value="1"/>
+          </div>
+          <button class="btn btn-primary" id="prod-add-btn" disabled>➕ إضافة</button>
+        </div>
+        <div id="prod-prev" class="preview-box" style="display:none"></div>
+      </div>
+      <div id="order-section" style="display:none">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h3 id="t-order-title" style="margin:0">قائمة الإنتاج</h3>
+            <button class="btn btn-danger btn-sm" id="clear-order-btn">🗑 مسح</button>
+          </div>
+          <div id="order-list"></div>
+        </div>
+        <div class="card">
+          <h3>🥄 <span id="t-ing-needed">المواد المطلوبة</span></h3>
+          <div id="ings-needed-list"></div>
+        </div>
+        <div class="confirm-box">
+          <div class="confirm-total">
+            <span>💰 <span id="t-total-lbl">الكلفة الإجمالية</span></span>
+            <span class="confirm-total-val" id="total-val">0</span>
+          </div>
+          <button class="confirm-btn" id="confirm-btn">✅ تأكيد وإرسال التقرير</button>
+          <p class="no-email-warn" id="no-email-warn" style="display:none"></p>
+        </div>
+      </div>
+      <div id="prod-empty" class="empty">
+        <div class="emoji">🍰</div>
+        <p id="t-no-items">ابدأ بإضافة الأصناف من الأعلى 👆</p>
+      </div>
+    </div>
+
+```
+<!-- PAGE 1: HISTORY -->
+<div class="page" id="page-1">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+    <h2 style="color:#7B3F00;font-size:17px;">📜 <span id="t-hist-title">سجل العمليات</span></h2>
+    <button class="btn btn-danger btn-sm" id="hist-clear-btn" style="display:none">🗑 مسح السجل</button>
+  </div>
+  <div id="hist-list"></div>
+  <div id="hist-empty" class="empty" style="display:none">
+    <div class="emoji">📜</div>
+    <p id="t-no-hist">لا توجد عمليات مؤكدة بعد</p>
+  </div>
+</div>
+
+<!-- PAGE 2: RECIPES -->
+<div class="page" id="page-2">
+  <button class="btn btn-primary" id="new-rec-btn" style="margin-bottom:14px;display:none">➕ وصفة جديدة</button>
+  <div id="chef-rec-note" class="chef-note" style="display:none">📋 الوصفات متاحة للعرض فقط</div>
+  <div id="rec-form-wrap" style="display:none"></div>
+  <div id="rec-list"></div>
+  <div id="rec-empty" class="empty" style="display:none">
+    <div class="emoji">📋</div>
+    <p>لا توجد وصفات</p>
+  </div>
+</div>
+
+<!-- PAGE 3: INGREDIENTS (manager only) -->
+<div class="page" id="page-3">
+  <button class="btn btn-primary" id="new-ing-btn" style="margin-bottom:14px;">➕ مادة جديدة</button>
+  <div id="ing-form-wrap" style="display:none"></div>
+  <div id="ing-list" style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(123,63,0,.07);border:1px solid #F2E8DC;"></div>
+  <div id="ing-empty" class="empty" style="display:none">
+    <div class="emoji">🥄</div>
+    <p>لا توجد مواد خام</p>
+  </div>
+</div>
+
+<!-- PAGE 4: SETTINGS (manager only) -->
+<div class="page" id="page-4">
+  <div class="card">
+    <h3>🏪 <span id="t-bakery-name-lbl">اسم المخبز</span></h3>
+    <div class="form-row"><label class="lbl" id="t-bname-lbl">اسم المخبز</label><input type="text" id="s-name"/></div>
+    <div class="form-row"><label class="lbl" id="t-cur-lbl">رمز العملة</label><input type="text" id="s-cur" style="max-width:120px"/></div>
+    <button class="btn btn-primary" id="save-sett-btn" style="width:100%">💾 حفظ الإعدادات</button>
+  </div>
+  <div class="card">
+    <h3>🔢 <span id="t-pin-title">إعدادات رمز PIN</span></h3>
+    <div class="grid2" style="margin-bottom:12px;">
+      <div><label class="lbl" id="t-mgr-pin-lbl">PIN المدير</label><input type="password" id="s-mgr-pin" maxlength="4" placeholder="4 أرقام"/></div>
+      <div><label class="lbl" id="t-chef-pin-lbl">PIN الشيف</label><input type="password" id="s-chef-pin" maxlength="4" placeholder="4 أرقام"/></div>
+    </div>
+    <button class="btn btn-primary" id="save-pin-btn" style="width:100%">💾 حفظ رموز PIN</button>
+  </div>
+  <div class="card">
+    <h3>💾 <span id="t-backup-title">النسخة الاحتياطية</span></h3>
+    <p id="t-backup-desc" style="font-size:13px;color:#9B7260;margin-bottom:14px;">يحفظ كل شيء: الوصفات، المواد، الإعدادات، السجل</p>
+    <button class="btn btn-success" id="backup-btn" style="width:100%;margin-bottom:10px;font-size:15px;padding:13px">📤 تصدير نسخة احتياطية</button>
+    <p id="t-restore-desc" style="font-size:13px;color:#9B7260;margin-bottom:10px;">استرداد البيانات من ملف نسخة احتياطية سابقة</p>
+    <label id="restore-label" style="display:block;width:100%;background:#7B3F00;color:#fff;border-radius:11px;padding:13px 18px;text-align:center;font-weight:600;font-size:15px;cursor:pointer;">
+      📥 استرداد نسخة احتياطية
+      <input type="file" id="restore-input" accept=".json" style="display:none"/>
+    </label>
+    <p id="restore-msg" style="display:none;font-size:13px;font-weight:700;margin-top:10px;text-align:center;"></p>
+  </div>
+  <div class="card">
+    <h3>📧 <span id="t-email-lbl">عناوين البريد الإلكتروني</span></h3>
+    <div class="row" style="margin-bottom:12px;">
+      <input type="email" id="new-email" placeholder="email@example.com"/>
+      <button class="btn btn-primary" id="add-email-btn" style="flex:0">إضافة</button>
+    </div>
+    <div id="email-list"></div>
+    <p id="no-email-p" style="color:#E67E22;font-size:13px;text-align:center;padding:6px 0;">⚠️ لم تُضف عناوين بريد</p>
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- DONE MODAL -->
+
+<div id="modal">
+  <div id="modal-box">
+    <div style="font-size:60px;margin-bottom:12px;">🎉</div>
+    <h2 id="modal-title" style="color:#3A7D44;font-size:21px;margin-bottom:14px;">تم بنجاح!</h2>
+    <p id="modal-p1" style="color:#9B7260;font-size:13px;margin:5px 0;">✓ تم تحميل الملف</p>
+    <p id="modal-p2" style="color:#9B7260;font-size:13px;margin:5px 0;display:none">✓ تم فتح البريد</p>
+    <p style="color:#9B7260;font-size:13px;margin:5px 0;">✓ تم حفظ العملية في السجل</p>
+    <button class="btn btn-primary" id="modal-log-btn" style="width:100%;padding:14px;margin-top:18px;font-size:15px;">📜 عرض السجل</button>
+    <button class="btn btn-ghost" id="modal-new-btn" style="width:100%;padding:11px;margin-top:8px;font-size:14px;">إغلاق وبدء جديد</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════
+var lang = localStorage.getItem('bk-lang') || 'ar';
+var role = null; // 'manager' | 'chef'
+var currentTab = 0;
+var bakeryName = localStorage.getItem('bk-name') || 'مخبزي';
+var currency = localStorage.getItem('bk-cur') || 'د.ع';
+var emails = JSON.parse(localStorage.getItem('bk-emails') || '[]');
+var managerPin = localStorage.getItem('bk-mp') || '1234';
+var chefPin = localStorage.getItem('bk-cp') || '0000';
+var ings = JSON.parse(localStorage.getItem('bk-ings') || 'null') || defIngs();
+var recs = JSON.parse(localStorage.getItem('bk-recs') || 'null') || defRecs();
+var hist = JSON.parse(localStorage.getItem('bk-hist') || '[]');
+var order = [];
+var expandedHist = {};
+var pinRole = null;
+var pinVal = '';
+
+function defIngs(){return[
+  {id:'i1',nameAr:'دقيق أبيض',nameEn:'All-Purpose Flour',unit:'كغ',price:1500},
+  {id:'i2',nameAr:'سكر أبيض',nameEn:'White Sugar',unit:'كغ',price:2000},
+  {id:'i3',nameAr:'زبدة',nameEn:'Butter',unit:'كغ',price:8000},
+  {id:'i4',nameAr:'بيض',nameEn:'Eggs',unit:'حبة',price:500},
+  {id:'i5',nameAr:'حليب',nameEn:'Milk',unit:'لتر',price:1500},
+  {id:'i6',nameAr:'خميرة',nameEn:'Yeast',unit:'غ',price:10},
+  {id:'i7',nameAr:'ملح',nameEn:'Salt',unit:'غ',price:2},
+  {id:'i8',nameAr:'مسحوق الخبز',nameEn:'Baking Powder',unit:'غ',price:15}
+];}
+function defRecs(){return[
+  {id:'r1',nameAr:'كرواسون',nameEn:'Croissant',cat:'pastry',srv:12,
+   ings:[{id:'i1',amt:.5},{id:'i2',amt:.06},{id:'i3',amt:.25},{id:'i4',amt:2},{id:'i5',amt:.1},{id:'i6',amt:7},{id:'i7',amt:5}]},
+  {id:'r2',nameAr:'كيك الشوكولاتة',nameEn:'Chocolate Cake',cat:'cake',srv:8,
+   ings:[{id:'i1',amt:.25},{id:'i2',amt:.2},{id:'i3',amt:.15},{id:'i4',amt:3},{id:'i5',amt:.15},{id:'i8',amt:5}]}
+];}
+
+var CATS = {
+  ar:{bread:'🍞 خبز',pastry:'🥐 معجنات',cake:'🎂 كيك',cookie:'🍪 بسكويت',other:'🍽 أخرى'},
+  en:{bread:'🍞 Bread',pastry:'🥐 Pastry',cake:'🎂 Cake',cookie:'🍪 Cookie',other:'🍽 Other'}
+};
+var UNITS = ['كغ','غ','لتر','مل','حبة','ملعقة كبيرة','ملعقة صغيرة','كوب','kg','g','L','ml','piece','tbsp','tsp','cup'];
+
+// ═══════════════════════════════════════
+// SAVE
+// ═══════════════════════════════════════
+function saveAll(){
+  localStorage.setItem('bk-lang',lang);
+  localStorage.setItem('bk-name',bakeryName);
+  localStorage.setItem('bk-cur',currency);
+  localStorage.setItem('bk-emails',JSON.stringify(emails));
+  localStorage.setItem('bk-mp',managerPin);
+  localStorage.setItem('bk-cp',chefPin);
+  localStorage.setItem('bk-ings',JSON.stringify(ings));
+  localStorage.setItem('bk-recs',JSON.stringify(recs));
+  localStorage.setItem('bk-hist',JSON.stringify(hist));
+}
+
+// ═══════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════
+function uid(){return Date.now().toString(36)+Math.random().toString(36).substr(2);}
+function fmt(n){return Math.round(n).toLocaleString();}
+function iname(i){return lang==='ar'?i.nameAr:i.nameEn;}
+function rname(r){return lang==='ar'?r.nameAr:r.nameEn;}
+function catLabel(c){return (CATS[lang]||CATS.ar)[c]||c;}
+function isManager(){return role==='manager';}
+
+function recBatchCost(r){
+  return r.ings.reduce(function(s,ri){
+    var ing=ings.find(function(i){return i.id===ri.id;});
+    return s+(ing?ri.amt*ing.price:0);
+  },0);
+}
+function orderItemCost(o){
+  var r=recs.find(function(x){return x.id===o.recId;});
+  if(!r||r.srv<=0)return{total:0,pp:0};
+  var bc=recBatchCost(r),sc=o.qty/r.srv,total=bc*sc;
+  return{total:total,pp:total/o.qty};
+}
+function aggAll(){
+  var map={};
+  order.forEach(function(o){
+    var r=recs.find(function(x){return x.id===o.recId;});if(!r)return;
+    var sc=o.qty/r.srv;
+    r.ings.forEach(function(ri){
+      var ing=ings.find(function(i){return i.id===ri.id;});if(!ing)return;
+      if(!map[ri.id])map[ri.id]={nameAr:ing.nameAr,nameEn:ing.nameEn,unit:ing.unit,needed:0,cost:0};
+      map[ri.id].needed+=ri.amt*sc;map[ri.id].cost+=ri.amt*sc*ing.price;
+    });
+  });
+  return Object.values(map);
+}
+function grandTotal(){return order.reduce(function(s,o){return s+orderItemCost(o).total;},0);}
+
+// ═══════════════════════════════════════
+// LANG
+// ═══════════════════════════════════════
+var T = {
+  ar:{
+    appSub:'نظام إدارة المخبز والباتيسري',
+    enterPin:'أدخل رمز PIN',
+    roleManager:'المدير',roleChef:'الشيف',
+    wrongPin:'❌ رمز PIN غير صحيح',
+    logout:'خروج 🚪',
+    tabs:['🍰 الإنتاج','📜 السجل','📋 الوصفات','🥄 المواد','⚙️ الإعدادات'],
+    chefTabs:['🍰 الإنتاج','📜 السجل','📋 الوصفات'],
+    addTitle:'إضافة صنف للإنتاج',selLbl:'اختر الصنف',qtyLbl:'الكمية (قطعة)',
+    addBtn:'➕ إضافة للقائمة',orderTitle:'قائمة الإنتاج اليوم',
+    noItems:'ابدأ بإضافة الأصناف من الأعلى 👆',ingNeeded:'المواد الخام المطلوبة',
+    totalCost:'الكلفة الإجمالية',perPiece:'كلفة القطعة',
+    confirmBtn:'✅ تأكيد وإرسال التقرير',clearAll:'🗑 مسح الكل',
+    pieces:'قطعة',makes:'الدفعة تصنع',
+    noEmailWarn:'⚠️ لم تُضف عناوين بريد — لن يُرسل إيميل',
+    histTitle:'سجل العمليات المؤكدة',noHist:'لا توجد عمليات مؤكدة بعد',
+    histClearAll:'🗑 مسح السجل',histConfirm:'هل أنت متأكد من مسح كامل السجل؟',
+    details:'التفاصيل ▾',hide:'إخفاء ▴',
+    statusPending:'🟡 قيد العمل',statusDone:'✅ منجز',
+    markDone:'تم الإنجاز ✅',markPending:'إلغاء الإنجاز',
+    download:'📥 تحميل',del:'حذف',
+    histOrder:'قائمة الإنتاج',histIngs:'المواد المستخدمة',histTotal:'الكلفة الإجمالية',
+    newRec:'➕ وصفة جديدة',editRec:'تعديل الوصفة',
+    nameAr:'الاسم بالعربي',nameEn:'الاسم بالإنجليزي',
+    cat:'الفئة',srv:'عدد القطع / الدفعة',
+    recIngs:'مكونات الوصفة',selIng:'اختر المادة',amt:'الكمية',
+    noRecs:'لا توجد وصفات',
+    newIng:'➕ مادة جديدة',editIng:'تعديل المادة',
+    unitLbl:'وحدة القياس',priceLbl:'السعر / الوحدة',
+    noIngs:'لا توجد مواد خام',
+    bNameLbl:'اسم المخبز',curLbl:'رمز العملة',
+    saveBtn:'💾 حفظ الإعدادات',savedBtn:'✓ تم الحفظ',
+    pinTitle:'إعدادات رمز PIN',mgrPin:'PIN المدير',chefPin:'PIN الشيف',
+    savePins:'💾 حفظ رموز PIN',
+    backupTitle:'النسخة الاحتياطية',
+    backupDesc:'يحفظ كل شيء: الوصفات، المواد، الإعدادات، السجل',
+    backupBtn:'📤 تصدير نسخة احتياطية',
+    restoreDesc:'استرداد البيانات من ملف نسخة احتياطية سابقة',
+    restoreBtn:'📥 استرداد نسخة احتياطية',
+    restoreConfirm:'سيتم استبدال جميع البيانات الحالية. هل أنت متأكد؟',
+    restoreOk:'✅ تم استرداد النسخة الاحتياطية بنجاح!',
+    restoreErr:'❌ الملف غير صالح.',
+    emailLbl:'عناوين البريد الإلكتروني',addEmail:'إضافة',
+    save:'حفظ',cancel:'إلغاء',edit:'✏️',
+    reportTitle:'تقرير الإنتاج',date:'التاريخ',
+    costPrev:'كلفة تقريبية',
+    doneTitle:'تم بنجاح! 🎉',excelOk:'✓ تم تحميل الملف',emailOk:'✓ تم فتح البريد',
+    viewLog:'📜 عرض السجل',closeNew:'إغلاق وبدء جديد',
+    chefNote:'📋 الوصفات متاحة للعرض فقط',
+  },
+  en:{
+    appSub:'Bakery & Pastry Management System',
+    enterPin:'Enter PIN',
+    roleManager:'Manager',roleChef:'Chef',
+    wrongPin:'❌ Incorrect PIN',
+    logout:'Logout 🚪',
+    tabs:['🍰 Production','📜 Log','📋 Recipes','🥄 Ingredients','⚙️ Settings'],
+    chefTabs:['🍰 Production','📜 Log','📋 Recipes'],
+    addTitle:'Add Item to Production',selLbl:'Select Item',qtyLbl:'Quantity (pieces)',
+    addBtn:'➕ Add to List',orderTitle:"Today's Production List",
+    noItems:'Start by adding items above 👆',ingNeeded:'Raw Ingredients Needed',
+    totalCost:'Total Cost',perPiece:'Cost per Piece',
+    confirmBtn:'✅ Confirm & Send Report',clearAll:'🗑 Clear All',
+    pieces:'pcs',makes:'Batch makes',
+    noEmailWarn:'⚠️ No email addresses — no email will be sent',
+    histTitle:'Confirmed Operations Log',noHist:'No confirmed operations yet',
+    histClearAll:'🗑 Clear Log',histConfirm:'Clear entire log?',
+    details:'Details ▾',hide:'Hide ▴',
+    statusPending:'🟡 In Progress',statusDone:'✅ Done',
+    markDone:'Mark Done ✅',markPending:'Unmark Done',
+    download:'📥 Export',del:'Delete',
+    histOrder:'Production List',histIngs:'Ingredients Used',histTotal:'Total Cost',
+    newRec:'➕ New Recipe',editRec:'Edit Recipe',
+    nameAr:'Name (Arabic)',nameEn:'Name (English)',
+    cat:'Category',srv:'Pieces per Batch',
+    recIngs:'Recipe Ingredients',selIng:'Select Ingredient',amt:'Amount',
+    noRecs:'No recipes yet',
+    newIng:'➕ New Ingredient',editIng:'Edit Ingredient',
+    unitLbl:'Unit of Measure',priceLbl:'Price per Unit',
+    noIngs:'No ingredients yet',
+    bNameLbl:'Bakery Name',curLbl:'Currency Symbol',
+    saveBtn:'💾 Save Settings',savedBtn:'✓ Saved',
+    pinTitle:'PIN Settings',mgrPin:'Manager PIN',chefPin:'Chef PIN',
+    savePins:'💾 Save PINs',
+    backupTitle:'Backup & Restore',
+    backupDesc:'Saves everything: recipes, ingredients, settings, log',
+    backupBtn:'📤 Export Backup',
+    restoreDesc:'Restore data from a previous backup file',
+    restoreBtn:'📥 Restore Backup',
+    restoreConfirm:'All current data will be replaced. Are you sure?',
+    restoreOk:'✅ Backup restored successfully!',
+    restoreErr:'❌ Invalid file.',
+    emailLbl:'Email Recipients',addEmail:'Add',
+    save:'Save',cancel:'Cancel',edit:'✏️',
+    reportTitle:'Production Report',date:'Date',
+    costPrev:'Estimated cost',
+    doneTitle:'Done! 🎉',excelOk:'✓ File downloaded',emailOk:'✓ Email client opened',
+    viewLog:'📜 View Log',closeNew:'Close & Start New',
+    chefNote:'📋 Recipes are view-only for chefs',
+  }
+};
+function t(k){return T[lang][k]||k;}
+function applyDir(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+}
+
+// ═══════════════════════════════════════
+// LOGIN
+// ═══════════════════════════════════════
+function renderLogin(){
+  applyDir();
+  document.getElementById('login-bakery-name').textContent=bakeryName;
+  document.getElementById('login-app-sub').textContent=t('appSub');
+  document.getElementById('lang-toggle-login').textContent=lang==='ar'?'EN':'ع';
+  document.getElementById('btn-manager-login').textContent='🧑‍💼 '+(lang==='ar'?'دخول المدير':'Manager Login');
+  document.getElementById('btn-chef-login').textContent='👨‍🍳 '+(lang==='ar'?'دخول الشيف':'Chef Login');
+  document.getElementById('pin-enter-label').textContent=t('enterPin');
+  document.getElementById('pin-back-btn').textContent='← '+t('cancel');
+  document.getElementById('login-screen').style.display='flex';
+  document.getElementById('app-screen').classList.remove('show');
+}
+
+function showPinSection(r){
+  pinRole=r; pinVal='';
+  document.getElementById('role-select').style.display='none';
+  document.getElementById('pin-section').style.display='block';
+  document.getElementById('pin-role-label').textContent=(r==='manager'?'🧑‍💼 ':'👨‍🍳 ')+(r==='manager'?t('roleManager'):t('roleChef'));
+  document.getElementById('pin-err').style.display='none';
+  renderPinPad();
+  updatePinDots();
+}
+
+function renderPinPad(){
+  var pad=document.getElementById('pin-pad');
+  pad.innerHTML='';
+  [1,2,3,4,5,6,7,8,9,'','0','⌫'].forEach(function(k){
+    var btn=document.createElement('button');
+    btn.className='pin-key'+(k===''?' empty':'')+(k==='⌫'?' del':'');
+    btn.textContent=k;
+    if(k!==''){
+      btn.addEventListener('click',function(){
+        document.getElementById('pin-err').style.display='none';
+        if(k==='⌫'){pinVal=pinVal.slice(0,-1);}
+        else if(pinVal.length<4){
+          pinVal+=k;
+          if(pinVal.length===4) checkPin();
+        }
+        updatePinDots();
+      });
+    }
+    pad.appendChild(btn);
+  });
+}
+
+function updatePinDots(){
+  [0,1,2,3].forEach(function(i){
+    document.getElementById('d'+i).classList.toggle('filled',i<pinVal.length);
+  });
+}
+
+function checkPin(){
+  var correct=(pinRole==='manager'&&pinVal===managerPin)||(pinRole==='chef'&&pinVal===chefPin);
+  if(correct){
+    role=pinRole;
+    document.getElementById('login-screen').style.display='none';
+    document.getElementById('app-screen').classList.add('show');
+    renderApp();
+  } else {
+    document.getElementById('pin-err').textContent=t('wrongPin');
+    document.getElementById('pin-err').style.display='block';
+    pinVal='';
+    updatePinDots();
+  }
+}
+
+document.getElementById('lang-toggle-login').addEventListener('click',function(){
+  lang=lang==='ar'?'en':'ar'; saveAll(); renderLogin();
+});
+document.getElementById('btn-manager-login').addEventListener('click',function(){showPinSection('manager');});
+document.getElementById('btn-chef-login').addEventListener('click',function(){showPinSection('chef');});
+document.getElementById('pin-back-btn').addEventListener('click',function(){
+  pinVal=''; pinRole=null;
+  document.getElementById('pin-section').style.display='none';
+  document.getElementById('role-select').style.display='block';
+  document.getElementById('pin-err').style.display='none';
+});
+
+// ═══════════════════════════════════════
+// APP RENDER
+// ═══════════════════════════════════════
+function renderApp(){
+  applyDir();
+  // Header
+  document.getElementById('hdr-name').textContent=bakeryName+' 🍞';
+  document.getElementById('hdr-sub-text').textContent=t('appSub');
+  var badge=document.getElementById('role-badge');
+  badge.textContent=(isManager()?'🧑‍💼 '+t('roleManager'):'👨‍🍳 '+t('roleChef'));
+  badge.className='role-badge '+(isManager()?'manager':'chef');
+  document.getElementById('lang-toggle-app').textContent=lang==='ar'?'EN':'ع';
+  document.getElementById('logout-btn').textContent=t('logout');
+  // Tabs
+  var tabNames=isManager()?t('tabs'):t('chefTabs');
+  var tabsEl=document.getElementById('tabs');
+  tabsEl.innerHTML='';
+  tabNames.forEach(function(name,i){
+    var btn=document.createElement('button');
+    btn.className='tab-btn'+(i===currentTab?' active':'');
+    btn.textContent=name;
+    btn.addEventListener('click',function(){switchTab(i);});
+    tabsEl.appendChild(btn);
+  });
+  // Show current page
+  switchTab(currentTab, true);
+}
+
+function switchTab(i, noRender){
+  currentTab=i;
+  document.querySelectorAll('.tab-btn').forEach(function(b,j){b.classList.toggle('active',j===i);});
+  // Map tab index to page (chef has no ings/settings)
+  var pageIdx=i;
+  if(!isManager()&&i>=2) pageIdx=i; // chef: 0=prod,1=hist,2=recs
+  // For manager: 0=prod,1=hist,2=recs,3=ings,4=settings
+  document.querySelectorAll('.page').forEach(function(p,j){p.classList.toggle('show',j===pageIdx);});
+  if(!noRender){
+    if(i===0) renderProd();
+    if(i===1) renderHist();
+    if(i===2) renderRecs();
+    if(i===3&&isManager()) renderIngList();
+    if(i===4&&isManager()) renderSettings();
+  } else {
+    if(i===0) renderProd();
+    if(i===1) renderHist();
+    if(i===2) renderRecs();
+    if(i===3&&isManager()) renderIngList();
+    if(i===4&&isManager()) renderSettings();
+  }
+}
+
+document.getElementById('lang-toggle-app').addEventListener('click',function(){
+  lang=lang==='ar'?'en':'ar'; saveAll(); renderApp();
+});
+document.getElementById('logout-btn').addEventListener('click',function(){
+  role=null; currentTab=0; order=[];
+  document.getElementById('app-screen').classList.remove('show');
+  pinVal=''; pinRole=null;
+  document.getElementById('pin-section').style.display='none';
+  document.getElementById('role-select').style.display='block';
+  renderLogin();
+});
+
+// ═══════════════════════════════════════
+// PRODUCTION
+// ═══════════════════════════════════════
+function renderProd(){
+  document.getElementById('t-add-title').textContent=t('addTitle');
+  document.getElementById('t-sel-lbl').textContent=t('selLbl');
+  document.getElementById('t-qty-lbl').textContent=t('qtyLbl');
+  document.getElementById('prod-add-btn').textContent=t('addBtn');
+  document.getElementById('t-order-title').textContent=t('orderTitle');
+  document.getElementById('t-ing-needed').textContent=t('ingNeeded');
+  document.getElementById('t-total-lbl').textContent=t('totalCost');
+  document.getElementById('confirm-btn').textContent=t('confirmBtn');
+  document.getElementById('clear-order-btn').textContent='🗑 '+(lang==='ar'?'مسح الكل':'Clear All');
+  document.getElementById('t-no-items').textContent=t('noItems');
+  // Fill select
+  var sel=document.getElementById('prod-sel');
+  var val=sel.value;
+  sel.innerHTML='<option value="">-- '+t('selLbl')+' --</option>';
+  recs.forEach(function(r){
+    var o=document.createElement('option');
+    o.value=r.id;
+    o.textContent=rname(r)+' — '+t('makes')+' '+r.srv+' '+t('pieces');
+    sel.appendChild(o);
+  });
+  if(val) sel.value=val;
+  renderOrderList();
+}
+
+document.getElementById('prod-sel').addEventListener('change',updatePreview);
+document.getElementById('prod-qty').addEventListener('input',updatePreview);
+function updatePreview(){
+  var rid=document.getElementById('prod-sel').value;
+  var qty=parseInt(document.getElementById('prod-qty').value)||1;
+  var addBtn=document.getElementById('prod-add-btn');
+  var prev=document.getElementById('prod-prev');
+  addBtn.disabled=!rid;
+  if(!rid){prev.style.display='none';return;}
+  var r=recs.find(function(x){return x.id===rid;});
+  if(!r){prev.style.display='none';return;}
+  var bc=recBatchCost(r),sc=qty/r.srv,total=bc*sc,pp=total/qty;
+  prev.style.display='block';
+  prev.textContent='💡 '+t('costPrev')+': '+fmt(total)+' '+currency+' — '+t('perPiece')+': '+fmt(pp)+' '+currency;
+}
+
+document.getElementById('prod-add-btn').addEventListener('click',function(){
+  var rid=document.getElementById('prod-sel').value;
+  var qty=parseInt(document.getElementById('prod-qty').value)||1;
+  if(!rid)return;
+  order.push({id:uid(),recId:rid,qty:qty});
+  document.getElementById('prod-sel').value='';
+  document.getElementById('prod-qty').value=1;
+  document.getElementById('prod-prev').style.display='none';
+  document.getElementById('prod-add-btn').disabled=true;
+  renderOrderList();
+});
+document.getElementById('clear-order-btn').addEventListener('click',function(){order=[];renderOrderList();});
+
+function renderOrderList(){
+  var has=order.length>0;
+  document.getElementById('order-section').style.display=has?'block':'none';
+  document.getElementById('prod-empty').style.display=has?'none':'block';
+  if(!has)return;
+  // Order rows
+  var ol=document.getElementById('order-list');
+  ol.innerHTML='';
+  order.forEach(function(o){
+    var r=recs.find(function(x){return x.id===o.recId;}),c=orderItemCost(o);
+    var row=document.createElement('div');row.className='order-row';
+    row.innerHTML='<div class="order-info"><div class="order-name">'+(r?rname(r):'?')+'</div><div class="order-sub">'+o.qty+' '+t('pieces')+' | '+t('perPiece')+': '+fmt(c.pp)+' '+currency+'</div></div><div class="order-cost">'+fmt(c.total)+' '+currency+'</div><button class="btn btn-danger btn-round" data-id="'+o.id+'">✕</button>';
+    row.querySelector('button').addEventListener('click',function(){order=order.filter(function(x){return x.id!==o.id;});renderOrderList();});
+    ol.appendChild(row);
+  });
+  // Agg ings
+  var agg=aggAll(),il=document.getElementById('ings-needed-list');
+  il.innerHTML='';
+  agg.forEach(function(a){
+    var d=document.createElement('div');d.className='ing-row';
+    d.innerHTML='<span class="ing-name">'+iname(a)+'</span><div class="ing-right"><span class="ing-unit">'+Number(a.needed.toFixed(3))+' '+a.unit+'</span><span class="ing-cost">'+fmt(a.cost)+' '+currency+'</span></div>';
+    il.appendChild(d);
+  });
+  // Total
+  document.getElementById('total-val').textContent=fmt(grandTotal())+' '+currency;
+  var nw=document.getElementById('no-email-warn');
+  nw.style.display=emails.length===0?'block':'none';
+  nw.textContent=t('noEmailWarn');
+}
+
+document.getElementById('confirm-btn').addEventListener('click',doConfirm);
+function doConfirm(){
+  var now=new Date(),ds=now.toLocaleDateString('en-GB'),ts=now.toLocaleTimeString();
+  var agg=aggAll(),tot=grandTotal();
+  var snap={id:uid(),date:ds,time:ts,status:'pending',currency:currency,bakeryName:bakeryName,totalCost:tot,chef:role==='chef',
+    items:order.map(function(o){var r=recs.find(function(x){return x.id===o.recId;}),c=orderItemCost(o);return{nameAr:r?r.nameAr:'?',nameEn:r?r.nameEn:'?',qty:o.qty,total:c.total,pp:c.pp};}),
+    aggregated:agg.map(function(a){return Object.assign({},a);})};
+  // CSV export
+  try{exportCSV(snap);}catch(e){}
+  // Email
+  var emailOk=false;
+  if(emails.length>0){
+    var subj=encodeURIComponent(t('reportTitle')+' - '+bakeryName+' - '+ds);
+    var body=bakeryName+'\n'+t('reportTitle')+' - '+ds+' '+ts+'\n'+'─'.repeat(30)+'\n';
+    snap.items.forEach(function(it){body+='• '+iname(it)+' — '+it.qty+' '+t('pieces')+'\n  '+t('totalCost')+': '+fmt(it.total)+' '+currency+' | '+t('perPiece')+': '+fmt(it.pp)+' '+currency+'\n';});
+    body+='\n'+t('histIngs')+':\n';
+    snap.aggregated.forEach(function(a){body+='• '+iname(a)+': '+Number(a.needed.toFixed(3))+' '+a.unit+' — '+fmt(a.cost)+' '+currency+'\n';});
+    body+='─'.repeat(30)+'\n'+t('totalCost')+': '+fmt(tot)+' '+currency;
+    window.location.href='mailto:'+emails.join(',')+'?subject='+subj+'&body='+encodeURIComponent(body);
+    emailOk=true;
+  }
+  hist.unshift(snap); saveAll();
+  document.getElementById('modal-p2').style.display=emailOk?'block':'none';
+  document.getElementById('modal-title').textContent=t('doneTitle');
+  document.getElementById('modal-p1').textContent=t('excelOk');
+  document.getElementById('modal-log-btn').textContent=t('viewLog');
+  document.getElementById('modal-new-btn').textContent=t('closeNew');
+  document.getElementById('modal').classList.add('show');
+}
+
+function exportCSV(snap){
+  var rows=[[snap.bakeryName],[t('reportTitle')],[t('date')+': '+snap.date+' '+snap.time],[],
+    [t('histOrder'),'','',''],
+    ['—','—','—','—'],
+  ];
+  rows.push([lang==='ar'?'الصنف':'Item',lang==='ar'?'الكمية':'Qty',lang==='ar'?'الكلفة':'Cost',lang==='ar'?'كلفة القطعة':'Per Piece']);
+  snap.items.forEach(function(it){rows.push([iname(it),''+it.qty,fmt(it.total)+' '+snap.currency,fmt(it.pp)+' '+snap.currency]);});
+  rows.push([],[t('histIngs')]);
+  rows.push([lang==='ar'?'المادة':'Ingredient',lang==='ar'?'الكمية':'Amount',lang==='ar'?'الكلفة':'Cost']);
+  snap.aggregated.forEach(function(a){rows.push([iname(a),Number(a.needed.toFixed(3))+' '+a.unit,fmt(a.cost)+' '+snap.currency]);});
+  rows.push([],[t('totalCost'),'',fmt(snap.totalCost)+' '+snap.currency]);
+  var csv='\uFEFF'+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(',');}).join('\n');
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
+  a.download=snap.bakeryName+'_'+snap.date.replace(/\//g,'-')+'.csv'; a.click();
+}
+
+document.getElementById('modal-log-btn').addEventListener('click',function(){
+  document.getElementById('modal').classList.remove('show');
+  order=[]; currentTab=1; renderApp();
+});
+document.getElementById('modal-new-btn').addEventListener('click',function(){
+  document.getElementById('modal').classList.remove('show');
+  order=[]; renderOrderList();
+});
+
+// ═══════════════════════════════════════
+// HISTORY
+// ═══════════════════════════════════════
+function renderHist(){
+  document.getElementById('t-hist-title').textContent=t('histTitle');
+  var clr=document.getElementById('hist-clear-btn');
+  clr.textContent=t('histClearAll');
+  clr.style.display=hist.length>0&&isManager()?'block':'none';
+  var list=document.getElementById('hist-list'),empty=document.getElementById('hist-empty');
+  list.innerHTML=''; empty.style.display=hist.length===0?'block':'none';
+  document.getElementById('t-no-hist').textContent=t('noHist');
+  hist.forEach(function(entry){
+    var isDone=entry.status==='done',isExp=expandedHist[entry.id];
+    var card=document.createElement('div');card.className='hist-card'+(isDone?' done':'');
+    var tagsHTML=entry.items.map(function(it){return '<span class="tag">'+iname(it)+' × '+it.qty+'</span>';}).join('');
+    var chefBadge=entry.chef?'<span style="background:#E8F5E9;color:#3A7D44;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:600;">👨‍🍳 '+t('roleChef')+'</span>':'';
+    var actHTML='<button class="btn btn-ghost btn-sm" data-a="toggle" data-id="'+entry.id+'">'+(isExp?t('hide'):t('details'))+'</button>';
+    if(isManager()){
+      actHTML+='<button class="btn btn-sm '+(isDone?'btn-ghost':'btn-success')+'" data-a="status" data-id="'+entry.id+'" style="font-size:11px">'+(isDone?t('markPending'):t('markDone'))+'</button>';
+      actHTML+='<button class="btn btn-accent btn-sm" data-a="export" data-id="'+entry.id+'" style="font-size:11px">'+t('download')+'</button>';
+      actHTML+='<button class="btn btn-danger btn-sm" data-a="del" data-id="'+entry.id+'" style="font-size:11px">'+t('del')+'</button>';
+    }
+    var detHTML='';
+    if(isExp){
+      detHTML='<div class="hist-detail show"><div class="hist-sec-title">📋 '+t('histOrder')+'</div>';
+      entry.items.forEach(function(it){detHTML+='<div class="hist-detail-row"><div><strong>'+iname(it)+'</strong><span style="color:#9B7260;font-size:12px;margin-inline-start:8px">'+it.qty+' '+t('pieces')+'</span></div><div style="text-align:end"><div style="font-weight:800;color:#7B3F00">'+fmt(it.total)+' '+entry.currency+'</div><div style="font-size:11px;color:#9B7260">'+t('perPiece')+': '+fmt(it.pp)+' '+entry.currency+'</div></div></div>';});
+      detHTML+='<div class="hist-sec-title" style="margin-top:12px">🥄 '+t('histIngs')+'</div>';
+      entry.aggregated.forEach(function(a){detHTML+='<div class="hist-detail-row"><span style="font-weight:600">'+iname(a)+'</span><div class="ing-right"><span class="ing-unit">'+Number(a.needed.toFixed(3))+' '+a.unit+'</span><span class="ing-cost">'+fmt(a.cost)+' '+entry.currency+'</span></div></div>';});
+      detHTML+='<div style="display:flex;justify-content:space-between;padding:10px 0;font-size:15px;font-weight:800"><span>'+t('histTotal')+'</span><span style="color:#7B3F00">'+fmt(entry.totalCost)+' '+entry.currency+'</span></div></div>';
+    } else {
+      detHTML='<div class="hist-detail"></div>';
+    }
+    card.innerHTML='<div class="hist-top"><div class="hist-info"><div class="hist-meta"><span class="hist-status" style="color:'+(isDone?'#3A7D44':'#E67E22')+'">'+(isDone?t('statusDone'):t('statusPending'))+'</span><span class="hist-date">'+entry.date+' — '+entry.time+'</span>'+chefBadge+'</div><div class="hist-items-row">'+tagsHTML+'</div><div class="hist-total">'+fmt(entry.totalCost)+' '+entry.currency+'</div></div><div class="hist-actions">'+actHTML+'</div></div>'+detHTML;
+    card.querySelectorAll('button[data-a]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var id=b.dataset.id,a=b.dataset.a;
+        if(a==='toggle'){expandedHist[id]=!expandedHist[id];renderHist();}
+        else if(a==='status'){var idx=hist.findIndex(function(h){return h.id===id;});if(idx>=0)hist[idx].status=hist[idx].status==='done'?'pending':'done';saveAll();renderHist();}
+        else if(a==='export'){var e=hist.find(function(h){return h.id===id;});if(e)exportCSV(e);}
+        else if(a==='del'){hist=hist.filter(function(h){return h.id!==id;});saveAll();renderHist();}
+      });
+    });
+    list.appendChild(card);
+  });
+}
+
+document.getElementById('hist-clear-btn').addEventListener('click',function(){
+  if(confirm(t('histConfirm'))){hist=[];saveAll();renderHist();}
+});
+
+// ═══════════════════════════════════════
+// RECIPES
+// ═══════════════════════════════════════
+function renderRecs(){
+  var newBtn=document.getElementById('new-rec-btn');
+  var chefNote=document.getElementById('chef-rec-note');
+  newBtn.style.display=isManager()?'inline-block':'none';
+  chefNote.style.display=isManager()?'none':'block';
+  chefNote.textContent=t('chefNote');
+  newBtn.textContent=t('newRec');
+  var list=document.getElementById('rec-list'),empty=document.getElementById('rec-empty');
+  list.innerHTML=''; empty.style.display=recs.length===0?'block':'none';
+  recs.forEach(function(r){
+    var bc=recBatchCost(r);
+    var tagsHTML=r.ings.map(function(ri){var ing=ings.find(function(i){return i.id===ri.id;});return ing?'<span class="tag">'+iname(ing)+': '+ri.amt+' '+ing.unit+'</span>':'';}).join('');
+    var card=document.createElement('div');card.className='rec-card';
+    var actHTML=isManager()?'<div style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm" style="background:#F0E8DC" data-a="edit">✏️</button><button class="btn btn-danger btn-sm" data-a="del">🗑</button></div>':'';
+    card.innerHTML='<div style="display:flex;justify-content:space-between;align-items:flex-start"><div style="flex:1"><div class="rec-name">'+rname(r)+'</div><div class="rec-sub">'+(lang==='ar'?r.nameEn:r.nameAr)+' • '+catLabel(r.cat)+' • '+t('makes')+' '+r.srv+' '+t('pieces')+'</div><div class="rec-cost">'+t('perPiece')+': '+fmt(r.srv>0?bc/r.srv:0)+' '+currency+'</div></div>'+actHTML+'</div><div class="rec-tags">'+tagsHTML+'</div>';
+    card.querySelectorAll('button[data-a]').forEach(function(b){
+      b.addEventListener('click',function(){
+        if(b.dataset.a==='edit')openRecForm(r);
+        else{recs=recs.filter(function(x){return x.id!==r.id;});saveAll();renderRecs();}
+      });
+    });
+    list.appendChild(card);
+  });
+}
+
+document.getElementById('new-rec-btn').addEventListener('click',function(){openRecForm(null);});
+
+function openRecForm(rec){
+  var wrap=document.getElementById('rec-form-wrap');
+  wrap.style.display='block';
+  var fIngs=rec?rec.ings.map(function(x){return Object.assign({},x);}):[];
+  function renderFIngs(){
+    var fl=document.getElementById('rf-ilist');if(!fl)return;
+    fl.innerHTML='';
+    fIngs.forEach(function(ri,idx){
+      var ing=ings.find(function(i){return i.id===ri.id;});if(!ing)return;
+      var d=document.createElement('div');d.className='rec-ing-item';
+      d.innerHTML='<span>'+iname(ing)+'</span><small>'+ri.amt+' '+ing.unit+'</small><button class="btn btn-danger btn-sm" style="padding:4px 8px;border-radius:20px;font-size:11px">✕</button>';
+      d.querySelector('button').addEventListener('click',function(){fIngs.splice(idx,1);renderFIngs();updateRfPrev();});
+      fl.appendChild(d);
+    });
+    updateRfPrev();
+  }
+  function updateRfPrev(){
+    var srv=parseInt(document.getElementById('rf-srv')?.value)||1;
+    var bc=fIngs.reduce(function(s,ri){var ing=ings.find(function(i){return i.id===ri.id;});return s+(ing?ri.amt*ing.price:0);},0);
+    var p=document.getElementById('rf-cprev');if(!p)return;
+    if(fIngs.length>0){p.style.display='block';p.innerHTML='<strong style="color:#7B3F00">'+t('perPiece')+': '+fmt(bc/srv)+' '+currency+'</strong> | <span style="color:#9B7260">'+t('makes')+' ('+srv+'): '+fmt(bc)+' '+currency+'</span>';}
+    else p.style.display='none';
+  }
+  wrap.innerHTML='<div class="form-card"><h3 style="color:#7B3F00;margin-bottom:14px">'+(rec?t('editRec'):t('newRec'))+'</h3>'
+    +'<div class="grid2" style="margin-bottom:10px">'
+    +'<div><label class="lbl">'+t('nameAr')+'</label><input id="rf-ar" value="'+(rec?rec.nameAr:'')+'" placeholder="مثال: كرواسون"/></div>'
+    +'<div><label class="lbl">'+t('nameEn')+'</label><input id="rf-en" value="'+(rec?rec.nameEn:'')+'" placeholder="Croissant"/></div>'
+    +'<div><label class="lbl">'+t('cat')+'</label><select id="rf-cat">'+Object.entries(CATS[lang]||CATS.ar).map(function(e){return'<option value="'+e[0]+'"'+(rec&&rec.cat===e[0]?' selected':'')+'>'+e[1]+'</option>';}).join('')+'</select></div>'
+    +'<div><label class="lbl">'+t('srv')+'</label><input type="number" id="rf-srv" min="1" value="'+(rec?rec.srv:12)+'"/></div>'
+    +'</div>'
+    +'<h4 style="color:#7B3F00;font-size:13px;margin-bottom:8px">🥄 '+t('recIngs')+'</h4>'
+    +'<div id="rf-ilist"></div>'
+    +'<div class="add-ing-row">'
+    +'<select id="rf-ning"><option value="">-- '+t('selIng')+' --</option>'+ings.map(function(i){return'<option value="'+i.id+'">'+iname(i)+' ('+i.unit+')</option>';}).join('')+'</select>'
+    +'<input type="number" id="rf-namt" placeholder="'+t('amt')+'" step="0.001" min="0"/>'
+    +'<button class="btn btn-accent" id="rf-nadd" style="padding:11px 14px">+</button>'
+    +'</div>'
+    +'<div id="rf-cprev" class="cost-small" style="display:none"></div>'
+    +'<div class="form-actions">'
+    +'<button class="btn btn-primary" id="rf-save">'+t('save')+'</button>'
+    +'<button class="btn btn-ghost" id="rf-cancel" style="background:#EFE8DF;color:#2C1810">'+t('cancel')+'</button>'
+    +'</div></div>';
+  renderFIngs();
+  document.getElementById('rf-srv').addEventListener('input',updateRfPrev);
+  document.getElementById('rf-nadd').addEventListener('click',function(){
+    var iid=document.getElementById('rf-ning').value,amt=parseFloat(document.getElementById('rf-namt').value);
+    if(!iid||!amt)return;
+    fIngs.push({id:iid,amt:amt});document.getElementById('rf-ning').value='';document.getElementById('rf-namt').value='';renderFIngs();
+  });
+  document.getElementById('rf-save').addEventListener('click',function(){
+    var na=document.getElementById('rf-ar').value.trim(),ne=document.getElementById('rf-en').value.trim();
+    if(!na&&!ne)return;
+    var data={id:rec?rec.id:uid(),nameAr:na,nameEn:ne,cat:document.getElementById('rf-cat').value,srv:parseInt(document.getElementById('rf-srv').value)||12,ings:fIngs};
+    if(rec)recs=recs.map(function(r){return r.id===rec.id?data:r;});else recs.push(data);
+    saveAll();wrap.style.display='none';renderRecs();renderProd();
+  });
+  document.getElementById('rf-cancel').addEventListener('click',function(){wrap.style.display='none';});
+}
+
+// ═══════════════════════════════════════
+// INGREDIENTS
+// ═══════════════════════════════════════
+function renderIngList(){
+  document.getElementById('new-ing-btn').textContent=t('newIng');
+  var list=document.getElementById('ing-list'),empty=document.getElementById('ing-empty');
+  list.innerHTML=''; empty.style.display=ings.length===0?'block':'none';
+  ings.forEach(function(ing){
+    var row=document.createElement('div');row.className='ing-list-row';
+    row.innerHTML='<div class="ing-list-info"><div class="ing-list-name">'+iname(ing)+'</div><div class="ing-list-sub">'+(lang==='ar'?ing.nameEn:ing.nameAr)+' • '+ing.unit+'</div></div><div class="ing-list-price">'+ing.price.toLocaleString()+' '+currency+'</div><div style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm" style="background:#F0E8DC" data-a="edit">✏️</button><button class="btn btn-danger btn-sm" data-a="del">🗑</button></div>';
+    row.querySelectorAll('button[data-a]').forEach(function(b){
+      b.addEventListener('click',function(){
+        if(b.dataset.a==='edit')openIngForm(ing);
+        else{ings=ings.filter(function(x){return x.id!==ing.id;});saveAll();renderIngList();}
+      });
+    });
+    list.appendChild(row);
+  });
+}
+
+document.getElementById('new-ing-btn').addEventListener('click',function(){openIngForm(null);});
+function openIngForm(ing){
+  var wrap=document.getElementById('ing-form-wrap');
+  wrap.style.display='block';
+  wrap.innerHTML='<div class="form-card"><h3 style="color:#7B3F00;margin-bottom:14px">'+(ing?t('editIng'):t('newIng'))+'</h3>'
+    +'<div class="grid2" style="margin-bottom:10px">'
+    +'<div><label class="lbl">'+t('nameAr')+'</label><input id="if-ar" value="'+(ing?ing.nameAr:'')+'" placeholder="مثال: دقيق"/></div>'
+    +'<div><label class="lbl">'+t('nameEn')+'</label><input id="if-en" value="'+(ing?ing.nameEn:'')+'" placeholder="Flour"/></div>'
+    +'<div><label class="lbl">'+t('unitLbl')+'</label><input list="ul" id="if-unit" value="'+(ing?ing.unit:'')+'" placeholder="كغ / kg"/><datalist id="ul">'+UNITS.map(function(u){return'<option value="'+u+'"/>';}).join('')+'</datalist></div>'
+    +'<div><label class="lbl">'+t('priceLbl')+'</label><input type="number" id="if-price" min="0" step="any" value="'+(ing?ing.price:'')+'"/></div>'
+    +'</div>'
+    +'<div class="form-actions">'
+    +'<button class="btn btn-primary" id="if-save">'+t('save')+'</button>'
+    +'<button class="btn btn-ghost" id="if-cancel" style="background:#EFE8DF;color:#2C1810">'+t('cancel')+'</button>'
+    +'</div></div>';
+  document.getElementById('if-save').addEventListener('click',function(){
+    var na=document.getElementById('if-ar').value.trim(),ne=document.getElementById('if-en').value.trim();
+    var unit=document.getElementById('if-unit').value.trim(),price=parseFloat(document.getElementById('if-price').value);
+    if((!na&&!ne)||!unit||isNaN(price))return;
+    var data={id:ing?ing.id:uid(),nameAr:na,nameEn:ne,unit:unit,price:price};
+    if(ing)ings=ings.map(function(i){return i.id===ing.id?data:i;});else ings.push(data);
+    saveAll();wrap.style.display='none';renderIngList();
+  });
+  document.getElementById('if-cancel').addEventListener('click',function(){wrap.style.display='none';});
+}
+
+// ═══════════════════════════════════════
+// SETTINGS
+// ═══════════════════════════════════════
+function renderSettings(){
+  document.getElementById('s-name').value=bakeryName;
+  document.getElementById('s-cur').value=currency;
+  document.getElementById('s-mgr-pin').value=managerPin;
+  document.getElementById('s-chef-pin').value=chefPin;
+  document.getElementById('t-pin-title').textContent=t('pinTitle');
+  document.getElementById('t-mgr-pin-lbl').textContent=t('mgrPin');
+  document.getElementById('t-chef-pin-lbl').textContent=t('chefPin');
+  document.getElementById('save-pin-btn').textContent=t('savePins');
+  document.getElementById('t-backup-title').textContent=t('backupTitle');
+  document.getElementById('t-backup-desc').textContent=t('backupDesc');
+  document.getElementById('backup-btn').textContent=t('backupBtn');
+  document.getElementById('t-restore-desc').textContent=t('restoreDesc');
+  document.getElementById('restore-label').childNodes[0].textContent=t('restoreBtn')+' ';
+  document.getElementById('t-email-lbl').textContent=t('emailLbl');
+  document.getElementById('add-email-btn').textContent=t('addEmail');
+  renderEmailList();
+}
+
+document.getElementById('save-sett-btn').addEventListener('click',function(){
+  bakeryName=document.getElementById('s-name').value.trim()||'مخبزي';
+  currency=document.getElementById('s-cur').value.trim()||'د.ع';
+  saveAll();
+  document.getElementById('hdr-name').textContent=bakeryName+' 🍞';
+  document.getElementById('login-bakery-name').textContent=bakeryName;
+  var btn=document.getElementById('save-sett-btn');
+  btn.textContent=t('savedBtn');btn.className='btn btn-success';
+  setTimeout(function(){btn.textContent=t('saveBtn');btn.className='btn btn-primary';},2000);
+});
+
+document.getElementById('save-pin-btn').addEventListener('click',function(){
+  var mp=document.getElementById('s-mgr-pin').value.replace(/\D/g,'').slice(0,4);
+  var cp=document.getElementById('s-chef-pin').value.replace(/\D/g,'').slice(0,4);
+  if(!mp||!cp)return;
+  managerPin=mp; chefPin=cp; saveAll();
+  var btn=document.getElementById('save-pin-btn');
+  btn.textContent=t('savedBtn');btn.className='btn btn-success';
+  setTimeout(function(){btn.textContent=t('savePins');btn.className='btn btn-primary';},2000);
+});
+
+document.getElementById('backup-btn').addEventListener('click',function(){
+  var data={_v:'makhbazi-v1',date:new Date().toLocaleDateString('en-GB'),bakeryName:bakeryName,currency:currency,emails:emails,managerPin:managerPin,chefPin:chefPin,ings:ings,recs:recs,hist:hist};
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  a.download=bakeryName+'_backup_'+new Date().toLocaleDateString('en-GB').replace(/\//g,'-')+'.json';
+  a.click();
+});
+
+document.getElementById('restore-input').addEventListener('change',function(e){
+  var file=e.target.files[0];if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(ev){
+    try{
+      var data=JSON.parse(ev.target.result);
+      if(!data._v||!data._v.startsWith('makhbazi')){showRestoreMsg('err');return;}
+      if(!confirm(t('restoreConfirm'))){return;}
+      if(data.ings)ings=data.ings;
+      if(data.recs)recs=data.recs;
+      if(data.hist)hist=data.hist;
+      if(data.emails)emails=data.emails;
+      if(data.bakeryName)bakeryName=data.bakeryName;
+      if(data.currency)currency=data.currency;
+      if(data.managerPin)managerPin=data.managerPin;
+      if(data.chefPin)chefPin=data.chefPin;
+      saveAll(); renderApp(); renderSettings();
+      showRestoreMsg('ok');
+    }catch{showRestoreMsg('err');}
+  };
+  reader.readAsText(file);
+  e.target.value='';
+});
+
+function showRestoreMsg(type){
+  var p=document.getElementById('restore-msg');
+  p.style.display='block';
+  p.style.color=type==='ok'?'#3A7D44':'#C0392B';
+  p.textContent=type==='ok'?t('restoreOk'):t('restoreErr');
+  setTimeout(function(){p.style.display='none';},3000);
+}
+
+function renderEmailList(){
+  var list=document.getElementById('email-list'),p=document.getElementById('no-email-p');
+  list.innerHTML=''; p.style.display=emails.length===0?'block':'none';
+  emails.forEach(function(em,i){
+    var chip=document.createElement('div');chip.className='email-chip';
+    chip.innerHTML='<span>📧 '+em+'</span><button class="btn btn-danger btn-sm" style="padding:4px 10px;border-radius:20px">✕</button>';
+    chip.querySelector('button').addEventListener('click',function(){emails.splice(i,1);saveAll();renderEmailList();});
+    list.appendChild(chip);
+  });
+}
+document.getElementById('add-email-btn').addEventListener('click',function(){
+  var v=document.getElementById('new-email').value.trim();
+  if(!v.includes('@'))return;
+  emails.push(v);document.getElementById('new-email').value='';saveAll();renderEmailList();
+});
+document.getElementById('new-email').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('add-email-btn').click();});
+
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+applyDir();
+renderLogin();
+</script>
+
+</body>
+</html>
